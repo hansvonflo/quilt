@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Quilt</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="library.css">
+  <script defer src="library.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img width="28" height="28" src="icon.png" alt="">Quilt</div>
+    <button id="guide" hidden aria-expanded="false" aria-controls="setup">
+      <span>Custom prompts</span><span class="short">Prompts</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </header>
+  <main>
+    <div id="connection" role="alert" hidden>
+      Quilt couldn’t load your projects.
+      <button id="retry">Try again</button>
+    </div>
+    <p id="status" role="status">Loading projects…</p>
+    <div id="content" hidden>
+      <div class="title">
+        <h1 id="heading">Projects</h1>
+        <p id="intro" hidden>Quilt keeps a Markdown wiki next to your code. Coding agents update it as they work, so each new session starts with what the last one learned.</p>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.9"/><path d="m16 16 5 5"/></svg>
+          <input id="search" type="search" aria-label="Search projects" aria-keyshortcuts="Control+k /" aria-controls="projects" placeholder="Search projects" autocomplete="off">
+          <kbd>Ctrl+K</kbd>
+        </label>
+        <div class="choice try">
+          <p class="hint" id="try-hint"><strong>Try Quilt first</strong>An editable copy of Quilt’s own wiki. No agent or project needed.</p>
+          <button id="example" hidden aria-describedby="try-hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+            <span>Explore Quilt’s own wiki</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="actions">
+          <div class="choice">
+            <p class="hint"><strong>Connect a project with your agent</strong>Paste the prompt into Codex, Claude Code or another agent working in your project folder.</p>
+            <button id="connect" class="primary" data-copy="connect" aria-description="Paste this prompt into a local agent that can run commands in your project.">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
+              <span aria-live="polite">Copy setup prompt</span>
+            </button>
+          </div>
+          <div class="choice">
+            <p class="hint"><strong>Watch a folder without an agent</strong>Quilt drafts short pages from code edits while the project is open.</p>
+            <button id="add" aria-haspopup="dialog" aria-description="Create a local wiki for the selected folder and watch for source changes.">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7zM9 13h6m-3-3v6"/></svg>
+              <span>Choose project folder</span>
+            </button>
+          </div>
+          <div class="choice">
+            <p class="hint"><strong>Import existing docs</strong>Bring Markdown, HTML or a Confluence export into a docs-only wiki. Code stays out.</p>
+            <button id="documents" hidden aria-haspopup="dialog" aria-description="Create a docs-only wiki in a folder you choose, then import pages. No code is scanned.">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V4a1 1 0 0 1 1-1h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-1M14 3v5h5M2 15h11m-4-4 4 4-4 4"/></svg>
+              <span>Import docs</span>
+            </button>
+          </div>
+          <div class="choice more">
+            <p class="hint" id="local" hidden>Need Classic storage in docs/, another language or source filters?</p>
+            <button id="configure" aria-haspopup="dialog" title="Choose storage, language, source filters and agent integrations">Advanced setup</button>
+          </div>
+        </div>
+      </div>
+      <label id="manual" hidden>Press Ctrl+C to copy this prompt.
+        <textarea readonly rows="3" aria-label="Prompt"></textarea>
+      </label>
+      <section id="setup" aria-labelledby="setup-title" hidden>
+        <h2 id="setup-title" tabindex="-1">Custom agent prompts</h2>
+        <p class="notice">Use these separate tasks to customize an existing integration or set up a shared handbook. Your local agent needs <code>quilt</code> on PATH. For automatic updates and skills in a Local wiki, use <strong>Copy setup prompt</strong> above.</p>
+        <div id="options">
+          <label>Storage
+            <select id="storage">
+              <option value="auto">Automatic</option>
+              <option value="local">Local · private</option>
+              <option value="classic">Classic · Git</option>
+            </select>
+          </label>
+          <label>Project language
+            <select id="language">
+              <option value="en">English</option>
+              <option value="de">Deutsch</option>
+            </select>
+          </label>
+          <label>Agent clients
+            <select id="client">
+              <option value="codex">Codex</option>
+              <option value="claude">Claude Code</option>
+              <option value="both">Codex + Claude Code</option>
+            </select>
+          </label>
+        </div>
+        <p id="selection" aria-live="polite"></p>
+        <ol>
+          <li>
+            <div>
+              <h3>Connect the project</h3>
+              <p id="init-guide"></p>
+            </div>
+            <button data-copy="init" class="copy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
+              <span>Copy setup</span>
+            </button>
+          </li>
+          <li>
+            <div>
+              <h3>Extend the wiki</h3>
+              <p id="wiki-guide"></p>
+            </div>
+            <button data-copy="wiki" class="copy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
+              <span>Copy task</span>
+            </button>
+          </li>
+        </ol>
+      </section>
+      <section id="library" aria-label="Project list" hidden>
+        <div class="columns" aria-hidden="true">
+          <span>Project</span><span>Wiki</span><span>Last opened</span>
+        </div>
+        <ul id="projects"></ul>
+        <div id="no-results" role="status" hidden>
+          <p>No projects match your search.</p><button id="clear">Clear search</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="forget" aria-labelledby="forget-title" aria-describedby="forget-info">
+    <h2 id="forget-title">Remove from projects?</h2>
+    <p id="forget-info">The <strong></strong> folder, its wiki and its settings will stay on this device.</p>
+    <div><button id="cancel" autofocus>Cancel</button><button id="confirm" class="primary">Remove from list</button></div>
+  </dialog>
+  <template id="row">
+    <li>
+      <button class="open">
+        <span class="project">
+          <span class="icon" aria-hidden="true"></span>
+          <span class="info">
+            <span class="name"><strong></strong><span class="path"></span></span>
+            <span class="description"></span>
+          </span>
+        </span>
+        <span class="wiki"><span class="pages"></span><span class="policy"></span></span>
+        <span class="date"></span>
+      </button>
+      <button class="remove" title="Remove from list" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M4 12h6M4 18h6M15 10l6 6m0-6-6 6"/></svg>
+      </button>
+    </li>
+  </template>
+</body>
+</html>

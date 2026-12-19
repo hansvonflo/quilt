@@ -1,0 +1,94 @@
+/* Attribution is part of the article, not the surrounding reader chrome. */
+.quilt-byline{
+ display:flex;flex-wrap:wrap;align-items:center;gap:7px 16px;
+ margin:-3px 0 23px;font:13px/1.45 var(--sans);color:var(--text)
+}
+.byline-label{color:var(--muted);margin-right:-6px}
+.byline-role{display:inline-flex;align-items:center;gap:6px;overflow-wrap:anywhere;min-width:0}
+.byline-role svg{width:16px;height:16px;color:var(--good)}
+#pages summary small{font-variant-numeric:tabular-nums}
+#pages details[open] summary span{color:var(--ink)}
+#pages summary:focus-visible{outline-offset:-2px}
+
+/* A bounded, text-first sequence. Reflow against the article, not the screen. */
+.quilt-flow{
+ container-type:inline-size;position:relative;margin:22px 0 28px;
+ border:1px solid #29342f;border-radius:calc(var(--radius) + 4px);
+ background:radial-gradient(ellipse at 38% -25%, #1d382d7d, transparent 76%),
+ radial-gradient(#bce4d010 1px, transparent 1px) center 0 / 15px 15px, #090d0b;
+ color:var(--text);font:14px/1.46 var(--sans)
+}
+.quilt-flow ol{
+ --marker:38px;
+ display:flex;align-items:stretch;list-style:none;padding:33px 15px 26px;margin:0
+}
+.quilt-flow li{
+ --delay:0s;flex:1;min-width:0;position:relative;margin:0;
+ text-align:center;overflow-wrap:anywhere;padding:0 6px
+}
+.quilt-flow li:nth-child(2){--delay:.66s}
+.quilt-flow li:nth-child(3){--delay:1.32s}
+.quilt-flow li:nth-child(4){--delay:1.98s}
+.quilt-flow li:nth-child(5){--delay:2.64s}
+.quilt-flow li:nth-child(6){--delay:3.3s}
+.quilt-flow strong{display:block;font-size:15px;line-height:1.32;text-wrap:balance}
+.flow-detail{display:block;margin-top:5px;color:#a6b0aa;font-size:13px;text-wrap:pretty}
+.flow-marker{
+ display:grid;place-items:center;position:relative;width:var(--marker);height:var(--marker);
+ border-radius:12px;color:#bcf3cb;margin:0 auto 13px;
+ background:linear-gradient(155deg,#223d30,#12211a 76%);
+ border:1px solid #41604d;box-shadow:inset 0 1px 0 #c6ffdd18,0 3px 8px #0005;
+ font:600 14px/1 var(--sans);font-variant-numeric:tabular-nums
+}
+.quilt-flow li:not(:last-child)::after{
+ content:"";position:absolute;top:calc(var(--marker) / 2);
+ left:calc(50% + var(--marker) / 2 + 5px);
+ width:calc(100% - var(--marker) - 10px);height:2px;
+ background:linear-gradient(90deg, transparent 37%,#b4ffcc 49%,transparent 51%) 100% 0 / 240% 100% no-repeat,#385546
+}
+.quilt-flow li:not(:last-child)::before{
+ content:"";position:absolute;top:calc(var(--marker) / 2 - 3px);
+ left:calc(150% - var(--marker) / 2 - 10px);
+ width:6px;height:6px;transform:rotate(45deg);
+ border-top:2px solid #80a58c;border-right:2px solid #80a58c
+}
+.quilt-flow button{
+ position:absolute;right:4px;top:4px;display:grid;place-items:center;width:30px;height:30px;
+ border-radius:var(--radius);color:var(--muted)
+}
+.quilt-flow button svg{width:16px;height:16px}
+.quilt-flow button:hover{color:var(--ink);background:var(--active)}
+.quilt-flow button:focus-visible{outline-offset:-1px}
+.quilt-flow[data-fit="680"]{--fit:680}
+.quilt-flow[data-fit="stack"]{--fit:stack}
+/* Without style() support the first condition still decides. */
+@container (width < 560px) or ((width < 680px) and style(--fit: 680)) or style(--fit: stack){
+ .quilt-flow ol{display:block;padding:21px 38px 21px 21px}
+ .quilt-flow li{
+  display:flex;flex-direction:column;justify-content:center;text-align:left;
+  min-height:var(--marker);padding:0 0 0 calc(var(--marker) + 15px)
+ }
+ .quilt-flow li:not(:last-child){padding-bottom:23px;min-height:calc(var(--marker) + 23px)}
+ .flow-marker{position:absolute;left:0;top:0;margin:0}
+ .quilt-flow strong{text-wrap:pretty}
+ .flow-detail{margin-top:3px}
+ .quilt-flow li:not(:last-child)::after{
+  left:calc(var(--marker) / 2 - 1px);top:calc(var(--marker) + 5px);
+  width:2px;height:calc(100% - var(--marker) - 10px);
+  background:linear-gradient(180deg,transparent 37%,#b4ffcc 49%,transparent 51%) 0 100% / 100% 240% no-repeat,#385546
+ }
+ .quilt-flow li:not(:last-child)::before{
+  left:calc(var(--marker) / 2 - 4px);top:calc(100% - 11px);transform:rotate(135deg)
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ .quilt-flow .flow-marker{animation:quilt-step .95s ease-out var(--delay) forwards}
+ .quilt-flow li:not(:last-child)::after{animation:quilt-connect .66s linear calc(var(--delay) + .13s) forwards}
+ @keyframes quilt-step{
+  0%,100%{transform:scale(1)}
+  28%{border-color:#b4ffcc;transform:translateY(-2px) scale(1.05);
+    box-shadow:inset 0 0 18px #76d59840,0 0 0 5px #a4d9b21c,0 0 24px #a4d9b26e}
+ }
+ @keyframes quilt-connect{from{background-position:100% 100%}to{background-position:0 0}}
+}
+@media(prefers-reduced-motion:reduce){.quilt-flow button{display:none}}

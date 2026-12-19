@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quilt-wiki"
+version = "1.0.0"
+description = "Local project wiki with a Codex MCP server, Markdown and a themed reader"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+quilt = "quilt.cli:main"
+
+[tool.setuptools]
+packages = ["quilt"]
+
+[tool.setuptools.package-data]
+quilt = ["static/*", "handbook/*.md", "handbook/theme.json", "handbook/assets/*.png"]
